@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Kernel: Secure Authentication Module</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Fira+Code&display=swap" rel="stylesheet">
+    <!-- Using CryptoJS to ensure hashing works locally without a web server (file:// protocol safe) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- LEFT: User Interface -->
+        <div class="glass-panel left-panel">
+            <h1 class="title">Secure Auth System</h1>
+            <p class="subtitle">Operating Systems Project</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-register">Register Process</button>
+                <button class="tab-btn" id="tab-login">Login Process</button>
+            </div>
+
+            <div id="view-register" class="view active">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-user" autocomplete="off" placeholder="Enter OS Username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-pass" placeholder="Enter Secure Password">
+                </div>
+                <button class="action-btn" id="btn-register">Allocate & Register User</button>
+            </div>
+
+            <div id="view-login" class="view">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="login-user" autocomplete="off" placeholder="Target Username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-pass" placeholder="Password for Verification">
+                </div>
+                <button class="action-btn" id="btn-login" style="margin-bottom: 15px;">Authenticate Session</button>
+                
+                <div id="mfa-section" class="hidden">
+                    <div class="input-group">
+                        <label>6-Digit OTP (MFA Check)</label>
+                        <input type="text" id="mfa-otp" autocomplete="off" placeholder="Check Logs for Code">
+                    </div>
+                    <button class="action-btn accent-btn" id="btn-mfa">Verify OTP Allocation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: OS Visualization Dashboard -->
+        <div class="glass-panel right-panel">
+            <h2 class="panel-header">System Memory & Architecture Visualizer</h2>
+            
+            <div class="visualizer-grid">
+                <!-- Memory Buffer Visualization -->
+                <div class="vis-box">
+                    <h3>Volatile Memory Buffers</h3>
+                    <div class="memory-card">
+                        <span class="mem-label">RAM [User Buf]:</span>
+                        <span class="mem-value cpu-font" id="mem-user">Empty</span>
+                    </div>
+                    <div class="memory-card sensitive">
+                        <span class="mem-label">RAM [Pass Buf]:</span>
+                        <span class="mem-value cpu-font var-flash" id="mem-pass">0x00000000</span>
+                    </div>
+                    <div class="memory-card">
+                        <span class="mem-label">RAM [RNG Salt]:</span>
+                        <span class="mem-value cpu-font" id="mem-salt">0x00000000</span>
+                    </div>
+                    <div class="memory-card">
+                        <span class="mem-label">CPU [SHA-256]:</span>
+                        <span class="mem-value cpu-font" id="mem-hash">0x00000000</span>
+                    </div>
+                </div>
+
+                <!-- Process Tracking -->
+                <div class="vis-box">
+                    <h3>Process Scheduling & State</h3>
+                    <div class="state-indicator">
+                        <span>Authentication Attempts:</span>
+                        <div class="attempt-blocks" id="attempt-blocks">
+                            <div class="block"></div>
+                            <div class="block"></div>
+                            <div class="block"></div>
+                        </div>
+                    </div>
+                    <div class="state-indicator mt-10">
+                        <span>Current OTP Allocation:</span>
+                        <span class="cpu-font highlight" id="sys-otp">NONE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal Logger -->
+            <div class="terminal-log">
+                <div class="terminal-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    OS Kernel Standard Output
+                </div>
+                <div class="terminal-body" id="term-log">
+                    <div class="log-line">> System Authenticator Initialized...</div>
+                    <div class="log-line">> Checking memory limits... OK</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
